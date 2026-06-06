@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply min-h-screen bg-lux-deep pb-[env(safe-area-inset-bottom,0px)] text-lux-text font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 120% 90% at 50% -25%, rgba(30, 36, 46, 0.95), transparent),
+      radial-gradient(ellipse 80% 50% at 100% 50%, rgba(201, 162, 39, 0.04), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 80%, rgba(201, 162, 39, 0.03), transparent),
+      #07080c;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-br from-white via-lux-goldHi to-lux-gold bg-clip-text text-transparent;
+  }
+
+  .btn-gold-animated {
+    @apply relative overflow-hidden rounded-full px-8 py-3.5 text-sm font-medium tracking-wide text-lux-deep transition-transform duration-300;
+    background: linear-gradient(
+      135deg,
+      #e8cf6a 0%,
+      #c9a227 45%,
+      #a8861f 100%
+    );
+    background-size: 200% auto;
+    animation: luxGoldShimmer 3.5s ease-in-out infinite;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+      0 4px 24px rgba(201, 162, 39, 0.35);
+  }
+
+  .btn-gold-animated:hover {
+    @apply scale-[1.02];
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+      0 8px 36px rgba(201, 162, 39, 0.45);
+  }
+
+  .btn-gold-animated:active {
+    @apply scale-[0.99];
+  }
+
+  /* Кнопки головної: преміум золото (слиток) */
+  .btn-hero-season {
+    @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full px-8 py-3 text-sm font-semibold text-black transition-all duration-300;
+    background: linear-gradient(
+      135deg,
+      #8b6914 0%,
+      #c9952a 20%,
+      #f0c040 35%,
+      #ffd700 50%,
+      #f0c040 65%,
+      #c9952a 80%,
+      #8b6914 100%
+    );
+    background-size: 200% 200%;
+    animation: luxHeroShimmer 3s ease-in-out infinite;
+    box-shadow: 0 2px 12px rgba(180, 140, 0, 0.5);
+  }
+
+  .btn-hero-season:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.7);
+  }
+
+  /* Нижнє меню під hero: золотий фон блоку при hover */
+  .trust-strip-link {
+    @apply inline-block rounded-sm px-3 py-1 text-xs uppercase tracking-widest text-white/60 no-underline transition-all duration-200;
+    background: transparent;
+  }
+
+  .trust-strip-link:hover {
+    @apply font-semibold text-black no-underline;
+    background: linear-gradient(
+      135deg,
+      #8b6914 0%,
+      #c9952a 20%,
+      #f0c040 35%,
+      #ffd700 50%,
+      #f0c040 65%,
+      #c9952a 80%,
+      #8b6914 100%
+    );
+  }
+
+  /* усиленное «золото» для финальной оплаты — двойная анимация */
+  .btn-gold-checkout {
+    @apply relative overflow-hidden rounded-full px-8 py-3.5 text-sm font-medium tracking-wide text-lux-deep transition-transform duration-300;
+    background: linear-gradient(
+      135deg,
+      #f0dc7a 0%,
+      #e8cf6a 28%,
+      #c9a227 52%,
+      #a8861f 100%
+    );
+    background-size: 200% auto;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+      0 4px 28px rgba(201, 162, 39, 0.38);
+    animation:
+      luxGoldShimmer 3.2s ease-in-out infinite,
+      luxCheckoutHalo 2.4s ease-in-out infinite;
+  }
+
+  .btn-gold-checkout:hover {
+    @apply scale-[1.02];
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.22) inset,
+      0 10px 44px rgba(201, 162, 39, 0.5),
+      0 0 72px rgba(201, 162, 39, 0.22);
+  }
+
+  .btn-gold-checkout:active {
+    @apply scale-[0.99];
+  }
+
+  .price-premium {
+    @apply font-light tabular-nums tracking-tight text-lux-goldHi;
+    text-shadow: 0 0 40px rgba(201, 162, 39, 0.15);
+  }
+
+  .lux-loader-brighten {
+    opacity: 0;
+    animation: luxLoaderBrighten 1.5s ease-out forwards;
+  }
+
+  .lux-loader-line::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 162, 39, 0.9),
+      transparent
+    );
+    animation: luxLoaderLine 1.2s ease-in-out infinite;
+  }
+
+  .lux-telegram-fab-pulse {
+    animation: luxTgFabRing 2.75s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes luxGoldShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes luxHeroShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes luxCheckoutHalo {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+      0 4px 28px rgba(201, 162, 39, 0.38);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+      0 8px 40px rgba(201, 162, 39, 0.55),
+      0 0 64px rgba(201, 162, 39, 0.28);
+  }
+}
+
+@keyframes luxLoaderBrighten {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes luxLoaderLine {
+  0% {
+    transform: scaleX(0.15);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.15);
+    opacity: 0.35;
+  }
+}
+
+/* Плаваюча кнопка Telegram: легкий «дзвінок» scale + золоте світіння */
+@keyframes luxTgFabRing {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 39, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 10px 36px rgba(0, 0, 0, 0.55),
+      0 0 26px rgba(201, 162, 39, 0.14);
+  }
+  50% {
+    transform: scale(1.042);
+    box-shadow:
+      0 0 0 1px rgba(232, 207, 106, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 12px 44px rgba(0, 0, 0, 0.48),
+      0 0 42px rgba(201, 162, 39, 0.26);
+  }
+}
+
+@keyframes luxHeroDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -0.6%, 0);
+  }
+}
+
+@keyframes luxHeroFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-cinematic-bg {
+  animation: luxHeroDrift 26s ease-in-out infinite alternate;
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: luxHeroFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* лёгкая «плёнка» для киношного hero */
+.lux-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
